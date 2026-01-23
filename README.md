@@ -47,11 +47,13 @@ TOKEN=your_discord_bot_token_here
 ### 4. Run the bot
 
 **Development mode** (with watch):
+
 ```bash
 bun run dev
 ```
 
 **Production mode**:
+
 ```bash
 bun run start
 ```
@@ -89,34 +91,37 @@ bun_discord_bot_template/
 Commands are automatically discovered from the `src/commands/` directory. Here's how to create a new command:
 
 ```typescript
-import { BaseCommand, type CommandContext } from "../handlers/slashCommandHandler";
+import {
+  BaseCommand,
+  type CommandContext,
+} from "../handlers/slashCommandHandler";
 import { PermissionLevel } from "../types/permissions";
 import { EmbedBuilder, Colors } from "discord.js";
 
 export default class MyCommand extends BaseCommand {
-    public name = "mycommand";
-    public description = "My awesome command";
-    public permission = { level: PermissionLevel.USER };
-    
-    // Optional: Add command options
-    public options = [
-        {
-            name: "input",
-            description: "Some input",
-            type: 3, // String type
-            required: true
-        }
-    ];
-    
-    // Optional: Add cooldown (in seconds)
-    public cooldown = 5;
+  public name = "mycommand";
+  public description = "My awesome command";
+  public permission = { level: PermissionLevel.USER };
 
-    public override async execute(ctx: CommandContext): Promise<void> {
-        const { interaction } = ctx;
-        
-        // Your command logic here
-        await this.sendSuccessEmbed(interaction, "Command executed successfully!");
-    }
+  // Optional: Add command options
+  public options = [
+    {
+      name: "input",
+      description: "Some input",
+      type: 3, // String type
+      required: true,
+    },
+  ];
+
+  // Optional: Add cooldown (in seconds)
+  public cooldown = 5;
+
+  public override async execute(ctx: CommandContext): Promise<void> {
+    const { interaction } = ctx;
+
+    // Your command logic here
+    await this.sendSuccessEmbed(interaction, "Command executed successfully!");
+  }
 }
 ```
 
@@ -145,11 +150,11 @@ import { ButtonInteraction } from "discord.js";
 import { ComponentHandler } from "../handlers/componentHandler";
 
 export default class MyButton extends ComponentHandler {
-    public customId = "my_button";
+  public customId = "my_button";
 
-    public override async execute(interaction: ButtonInteraction): Promise<void> {
-        await interaction.reply("Button clicked!");
-    }
+  public override async execute(interaction: ButtonInteraction): Promise<void> {
+    await interaction.reply("Button clicked!");
+  }
 }
 ```
 
